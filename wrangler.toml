@@ -1,0 +1,11 @@
+# Cloudflare Pages project: the app (public/) and its API (functions/).
+# Secrets are set with `npx wrangler pages secret put NAME --project-name zolz-dash`, never here.
+name = "zolz-dash"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Same KV namespace as the cron Worker (worker/wrangler.toml).
+[[kv_namespaces]]
+binding = "ZOLZ_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

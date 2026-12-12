@@ -1,0 +1,19 @@
+# The cron Worker. Free plan: one cron trigger every 5 minutes.
+# Secrets (never in this file): ICLOUD_ID_NAIM, ICLOUD_APP_PASSWORD_NAIM, ICLOUD_ID_ANNALIESE,
+# ICLOUD_APP_PASSWORD_ANNALIESE, NOTION_TOKEN, NOTION_DB_IDS, VAPID_PRIVATE_KEY, CALENDAR_MAP, APP_ORIGIN.
+name = "zolz-sync"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Same KV namespace as the Pages project. Replace the id after `npx wrangler kv namespace create ZOLZ_KV`.
+[[kv_namespaces]]
+binding = "ZOLZ_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[observability]
+enabled = true

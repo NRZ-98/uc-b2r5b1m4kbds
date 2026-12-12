@@ -1,0 +1,23 @@
+{
+  "name": "zolz-dash",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zolz Dash: a private home-screen dashboard for two people.",
+  "scripts": {
+    "dev": "wrangler pages dev public --kv ZOLZ_KV",
+    "dev:worker": "wrangler dev --config worker/wrangler.toml --test-scheduled",
+    "test": "vitest run",
+    "caldav-test": "wrangler dev --config scripts/caldav-test/wrangler.toml",
+    "setup-box": "node scripts/setup-box/index.mjs"
+  },
+  "dependencies": {
+    "@notionhq/client": "^5.35.0",
+    "kukuroo": "^0.1.3",
+    "tsdav": "^2.5.2"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  }
+}
