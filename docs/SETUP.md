@@ -21,7 +21,7 @@ This checks that Apple's calendar server works from the Cloudflare runtime, on y
 5. http://localhost:8787/result shows a summary with no secrets and no calendar names. Stop the test
    to forget the password.
 
-## 1. Cloudflare account (Naim, free, no card)
+## 1. Cloudflare account (Naim, free)
 
 Sign up at dash.cloudflare.com. Then in Terminal: `npx wrangler login`.
 
@@ -55,6 +55,12 @@ and paste one line like:
 `{"naim":{"calendars":["Home"],"work":["Work"]},"annaliese":{"calendars":["Home"],"work":["Shifts"]},"joint":"Joint"}`
 
 ## 4. Store the secrets
+
+Easiest: run `node scripts/setup-box/index.mjs` (or `npm run setup-box`) and open http://localhost:8790.
+It is a private page on your own Mac with one box per group (login emails, Apple, login lock, Notion,
+app keys). Each value goes straight to Cloudflare as a hidden secret and is then forgotten: never
+written to disk, printed or sent anywhere else. `APP_ORIGIN` and `CALENDAR_MAP` are not on that page;
+set them with the commands below. The commands below are the manual way to do the same.
 
 Each command asks for the value and hides it. Run each one and paste when asked.
 
@@ -99,7 +105,7 @@ node scripts/make-secrets.mjs
 
 ## 6. Login with Cloudflare Access (Naim, free)
 
-Cloudflare dashboard, Zero Trust (choose the Free plan, no card needed), Access, Applications, Add,
+Cloudflare dashboard, Zero Trust (choose the Free plan: Cloudflare asks for a payment card even on the Free plan, but does not charge it), Access, Applications, Add,
 Self-hosted:
 
 - Application domain: `zolz-dash.pages.dev` **and** `*.zolz-dash.pages.dev` (this covers preview addresses).
@@ -145,11 +151,6 @@ and press "Looks right: start syncing".
   Naim's Zolz Sync token, posting to `<Zolz address>/api/reminders/sync`.
 - **Add to Zolz** for Siri (Appendix C).
 
-## 10. When the PR is merged: replace Us Clock
-
-The old Us Clock on GitHub Pages keeps working until merge. At merge, `us-clock-redirect/index.html`
-(with `ZOLZ_ADDRESS` replaced by the Zolz address) is copied over the old `index.html`, so the old link
-forwards to Zolz. It holds no personal data.
 
 ## If something breaks
 

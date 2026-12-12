@@ -8,7 +8,8 @@
     "dev": "wrangler pages dev public --kv ZOLZ_KV",
     "dev:worker": "wrangler dev --config worker/wrangler.toml --test-scheduled",
     "test": "vitest run",
-    "caldav-test": "wrangler dev --config scripts/caldav-test/wrangler.toml"
+    "caldav-test": "wrangler dev --config scripts/caldav-test/wrangler.toml",
+    "setup-box": "node scripts/setup-box/index.mjs"
   },
   "dependencies": {
     "@notionhq/client": "^5.35.0",
