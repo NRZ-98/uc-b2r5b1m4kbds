@@ -1,0 +1,8 @@
+# Step 0: the private CalDAV test. Runs only on your own computer with `npm run caldav-test`.
+# Put your Apple ID and the "Zolz" app-specific password in scripts/caldav-test/.dev.vars
+# (git-ignored). They are never printed, logged or sent anywhere except to Apple.
+name = "zolz-caldav-test"
+main = "index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
