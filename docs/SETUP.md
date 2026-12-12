@@ -12,16 +12,14 @@ Open Terminal in the repo folder and run `npm install` once.
 This checks that Apple's calendar server works from the Cloudflare runtime, on your own Mac.
 
 1. Make the app-specific password (step 2 below), named **Zolz**.
-2. In the repo, create the file `scripts/caldav-test/.dev.vars` (it is git-ignored) with two lines:
-   ```
-   ICLOUD_ID_NAIM=your Apple ID email
-   ICLOUD_APP_PASSWORD_NAIM=the Zolz app-specific password
-   ```
-3. Run `npm run caldav-test` and open http://localhost:8787. Press **Run test**.
-4. Add any event in Apple Calendar on your iPhone, then press **I just added an event**. Wait for
-   "Change seen after N seconds".
-5. Tell Claude Code the result (the page shows no secrets: calendar names, timings, counts). Delete
-   `.dev.vars` afterwards if you like.
+2. Run `npm run caldav-test` (or ask Claude Code to start it on your Mac) and open http://localhost:8787.
+3. Type your Apple ID and the Zolz password into the page's box. They stay only in the running test's
+   memory on your Mac: never saved, logged or sent anywhere except to Apple. (Or put them in the
+   git-ignored file `scripts/caldav-test/.dev.vars` as `ICLOUD_ID_NAIM=` and `ICLOUD_APP_PASSWORD_NAIM=`.)
+4. Press **Run test**. Then add any event in Apple Calendar on your iPhone and press
+   **I just added an event**. Wait for "Change seen after N seconds".
+5. http://localhost:8787/result shows a summary with no secrets and no calendar names. Stop the test
+   to forget the password.
 
 ## 1. Cloudflare account (Naim, free, no card)
 
