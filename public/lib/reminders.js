@@ -100,7 +100,12 @@ export function reconcileBridge(phoneItems, zolz, makeUrl) {
     if (title !== z.title) changes.push({ type: 'rename', id: z.id, title });
   }
   for (const z of zolz) {
-    if (z.done || z.remindersId) continue;
+    if (z.done) {
+      // Completed in the app recently: tell the phone again (it only sends recent changes).
+      if (z.remindersId && !seen.has(z.id) && z.recentlyDone) done.push({ id: z.remindersId });
+      continue;
+    }
+    if (z.remindersId) continue;
     creates.push({ id: makeUrl(z.id), title: z.title, due: z.due || '' });
     changes.push({ type: 'stamp', id: z.id, remindersId: makeUrl(z.id) });
   }

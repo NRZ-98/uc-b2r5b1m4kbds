@@ -1,0 +1,7 @@
+# Copy to .dev.vars (git-ignored) for local development ONLY. Never commit real values.
+# Without ACCESS_AUD, DEV_PERSON says who you are locally.
+DEV_PERSON=naim
+# Optional, to try the real thing locally (fill in on your own computer, never in chat):
+# ICLOUD_ID_NAIM=
+# ICLOUD_APP_PASSWORD_NAIM=
+# AWAKE_TOKEN_NAIM=
